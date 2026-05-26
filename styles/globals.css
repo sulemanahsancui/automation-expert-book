@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables: Dark Theme (default) ─── */
+:root {
+  --bg:          #0d1117;
+  --surface:     #161b22;
+  --surface2:    #21262d;
+  --border:      #30363d;
+  --accent:      #58a6ff;
+  --accent-h:    #79b8ff;
+  --text:        #e6edf3;
+  --muted:       #8b949e;
+  --faint:       #484f58;
+  --green:       #3fb950;
+  --orange:      #f0883e;
+  --red:         #f85149;
+  --purple:      #bc8cff;
+}
+
+/* ─── Light Theme ─── */
+html.light {
+  --bg:          #ffffff;
+  --surface:     #f6f8fa;
+  --surface2:    #eaeef2;
+  --border:      #d0d7de;
+  --accent:      #0969da;
+  --accent-h:    #0550ae;
+  --text:        #1f2328;
+  --muted:       #656d76;
+  --faint:       #afb8c1;
+  --green:       #1a7f37;
+  --orange:      #9a6700;
+  --red:         #d1242f;
+  --purple:      #8250df;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ─── Reading Progress Bar ─── */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  z-index: 9999;
+  transition: width 0.1s ease;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ─── Glow & Effects ─── */
+.glow-text { text-shadow: 0 0 30px rgba(88,166,255,0.4); }
+
+/* ─── Hero gradient ─── */
+.hero-gradient {
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, #1a2744 0%, var(--bg) 60%);
+}
+html.light .hero-gradient {
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, #dbeafe 0%, var(--bg) 60%);
+}
+
+/* ─── Grid background ─── */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── Chapter card hover ─── */
+.chapter-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.chapter-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(88,166,255,0.5);
+  box-shadow: 0 12px 40px rgba(88,166,255,0.12);
+}
+
+/* ─── Animated gradient border ─── */
+@keyframes grad-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animated-border {
+  background: linear-gradient(270deg, #58a6ff, #bc8cff, #3fb950, #58a6ff);
+  background-size: 300% 300%;
+  animation: grad-shift 6s ease infinite;
+}
+
+/* ─── Sidebar active ─── */
+.sidebar-item.active {
+  background: rgba(88,166,255,0.1);
+  color: var(--accent);
+  border-left: 2px solid var(--accent);
+}
+
+/* ─── Callout Boxes ─── */
+.callout {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid;
+  margin: 1.5rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.callout-icon { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+.callout p { margin: 0 !important; }
+.callout p + p { margin-top: 0.5rem !important; }
+
+.callout-note    { background: rgba(88,166,255,0.08);  border-color: rgba(88,166,255,0.3);  color: var(--text); }
+.callout-tip     { background: rgba(63,185,80,0.08);   border-color: rgba(63,185,80,0.3);   color: var(--text); }
+.callout-warning { background: rgba(240,136,62,0.08);  border-color: rgba(240,136,62,0.3);  color: var(--text); }
+.callout-danger  { background: rgba(248,81,73,0.08);   border-color: rgba(248,81,73,0.3);   color: var(--text); }
+.callout-exercise{ background: rgba(188,140,255,0.08); border-color: rgba(188,140,255,0.3); color: var(--text); }
+
+.callout-note .callout-label    { color: var(--accent); font-weight: 600; }
+.callout-tip .callout-label     { color: var(--green);  font-weight: 600; }
+.callout-warning .callout-label { color: var(--orange); font-weight: 600; }
+.callout-danger .callout-label  { color: var(--red);    font-weight: 600; }
+.callout-exercise .callout-label{ color: var(--purple); font-weight: 600; }
+
+/* ─── Code copy button ─── */
+.copy-btn { opacity: 0; transition: opacity 0.2s; }
+.code-wrapper:hover .copy-btn { opacity: 1; }
+
+/* ─── TOC highlight ─── */
+.toc-item { transition: color 0.15s, padding-left 0.15s; }
+.toc-item.active { color: var(--accent) !important; padding-left: 8px; border-left: 2px solid var(--accent); }
+
+/* ─── Font size control ─── */
+.prose-sm article { font-size: 0.9rem; }
+.prose-md article { font-size: 1rem; }
+.prose-lg article { font-size: 1.125rem; }
+
+/* ─── Print styles ─── */
+@media print {
+  #progress-bar, nav, aside, .no-print { display: none !important; }
+  body { background: white; color: black; }
+  article { max-width: 100% !important; }
+}
+
+/* ─── Keyboard shortcut badge ─── */
+kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1em 0.4em;
+  font-size: 0.75em;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+/* ─── Search modal overlay ─── */
+.search-overlay {
+  background: rgba(1, 4, 9, 0.75);
+  backdrop-filter: blur(4px);
+}
+html.light .search-overlay {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Smooth theme transition ─── */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color;
+  transition-duration: 0.15s;
+  transition-timing-function: ease;
+}
+/* But NOT layout or transform properties (causes jank) */
+.chapter-card, button, a { transition-property: all; }
