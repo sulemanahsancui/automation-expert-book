@@ -12,7 +12,7 @@ const OUTCOMES = [
   { icon: '🤖', title: 'LLM-Powered Automation', desc: 'Build scrapers that reason, adapt, and recover from blocks automatically.' },
   { icon: '🏗️', title: 'Production Architecture', desc: 'Deploy scalable, resilient automation pipelines that run at scale.' },
 ]
-
+// update
 export default function Home({ chapters }) {
   const [search, setSearch] = useState('')
   const [activeTag, setActiveTag] = useState('All')
