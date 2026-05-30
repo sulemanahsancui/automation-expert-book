@@ -13,7 +13,7 @@ export default function ChapterCard({ chapter }) {
   const { isDone } = useProgress()
   const isAvailable = chapter.status === 'published'
   const done = isDone(chapter.slug)
-
+//update github pages
   return (
     <Link
       href={isAvailable ? `/chapters/${chapter.slug}` : '#'}
